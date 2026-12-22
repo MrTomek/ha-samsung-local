@@ -46,6 +46,9 @@
       },
       "stop": {
         "name": "Stop"
+      },
+      "water_filter_reset": {
+        "name": "Reset filtra wody"
       }
     },
     "number": {
@@ -71,6 +74,12 @@
       "energy": {
         "name": "Zużycie energii"
       },
+      "energy_saved": {
+        "name": "Zaoszczędzona energia"
+      },
+      "filter_status": {
+        "name": "Status filtra"
+      },
       "freezer_temperature": {
         "name": "Temperatura zamrażalnika"
       },
@@ -88,6 +97,17 @@
       },
       "remaining": {
         "name": "Pozostały czas"
+      },
+      "water_filter_usage": {
+        "name": "Zużycie filtra wody"
+      }
+    },
+    "switch": {
+      "power_cool": {
+        "name": "Szybkie chłodzenie"
+      },
+      "power_freeze": {
+        "name": "Szybkie mrożenie"
       }
     }
   }

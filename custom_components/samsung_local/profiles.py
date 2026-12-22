@@ -207,6 +207,9 @@ class Desc:
     # zapis sterujący
     write_fn: Callable[..., tuple[str, dict]] | None = None
     needs_remote_control: bool = False
+    # dynamiczna nazwa z pola reprezentacji (np. kostkarka: "Cubed ice")
+    name_field: str | None = None
+    name_map: dict[str, str] | None = None
 
 
 def _temp_sensor(key, segment, name) -> Desc:
@@ -231,8 +234,71 @@ def _door(key, segment, name) -> Desc:
     return Desc(
         "binary_sensor", key, f"/door/{segment}/0", key, name,
         device_class="door",
-        value_fn=lambda rep: str(rep.get("openState", "")).lower() == "open"
+        value_fn=lambda rep: str(rep.get("openState", "")).lower().startswith("open")
         if rep.get("openState") is not None else None,
+    )
+
+
+# --- energia (wspólna dla lodówki i pralki/suszarki) -------------------------
+_SAVED = "x.com.samsung.da.cumulativeSavedPower"
+
+
+def saved_energy_kwh(rep: dict) -> float | None:
+    raw = rep.get(_SAVED)
+    try:
+        wh = float(raw)
+    except (TypeError, ValueError):
+        return None
+    return round(wh / 1000.0, 3) if wh >= 0 else None
+
+
+# --- zapisy sterujące lodówki ------------------------------------------------
+def _onoff(field: str):
+    def value(rep: dict):
+        v = rep.get(field)
+        return str(v) == "On" if v is not None else None
+
+    return value
+
+
+def _switch_write(href: str, field: str):
+    def write(value, rep, resources):
+        return href, {field: "On" if value else "Off"}
+
+    return write
+
+
+def _filter_reset_write(href: str):
+    def write(payload, rep, resources):
+        # Samsung resetuje licznik filtra zapisem "On" (wielkość liter ma znaczenie).
+        return href, {"x.com.samsung.da.filterReset": payload}
+
+    return write
+
+
+def _filter_reset_supported(resources: set[str]) -> bool:
+    return "/filter/waterfilter/vs/0" in resources
+
+
+# Nazwy kostkarek, które urządzenie podaje w polu iceMaker.name.
+_ICE_NAMES = {
+    "CUBED_ICE": "Cubed ice",
+    "ICE_BITES": "Ice Bites",
+    "ICE_MAKER": "Kostkarka",
+    "STANDARD_ICE": "Zwykły lód",
+}
+
+_ICE_STATE = "x.com.samsung.da.iceMaker.state"
+_ICE_NAME = "x.com.samsung.da.iceMaker.name"
+
+
+def _icemaker(key: str, href: str) -> Desc:
+    return Desc(
+        "switch", key, href, "", "Kostkarka",
+        entity_category="config", icon="mdi:cube-outline",
+        value_fn=_onoff(_ICE_STATE),
+        write_fn=_switch_write(href, _ICE_STATE),
+        name_field=_ICE_NAME, name_map=_ICE_NAMES,
     )
 
 
@@ -243,7 +309,46 @@ FRIDGE: tuple[Desc, ...] = (
     _setpoint("freezer_setpoint", "freezer", "Nastawa zamrażalnika", "0"),
     _door("fridge_door", "cooler", "Drzwi chłodziarki"),
     _door("freezer_door", "freezer", "Drzwi zamrażalnika"),
+    # Szybkie chłodzenie / mrożenie (/refrigeration/vs/0).
+    Desc("switch", "power_cool", "/refrigeration/vs/0", "power_cool", "Szybkie chłodzenie",
+         entity_category="config", icon="mdi:fridge-industrial",
+         value_fn=_onoff("x.com.samsung.da.rapidFridge"),
+         write_fn=_switch_write("/refrigeration/vs/0", "x.com.samsung.da.rapidFridge")),
+    Desc("switch", "power_freeze", "/refrigeration/vs/0", "power_freeze", "Szybkie mrożenie",
+         entity_category="config", icon="mdi:snowflake",
+         value_fn=_onoff("x.com.samsung.da.rapidFreezing"),
+         write_fn=_switch_write("/refrigeration/vs/0", "x.com.samsung.da.rapidFreezing")),
+    # Kostkarki — nazwa z urządzenia ("Cubed ice" / "Ice Bites").
+    _icemaker("icemaker_one", "/icemaker/one/vs/0"),
+    _icemaker("icemaker_two", "/icemaker/two/vs/0"),
+    # Moc i energia (/energy/consumption/vs/0).
+    Desc("sensor", "power", "/energy/consumption/vs/0", "power", "Pobór mocy",
+         device_class="power", state_class="measurement", unit="W",
+         value_fn=instant_power),
+    Desc("sensor", "energy", "/energy/consumption/vs/0", "energy", "Zużycie energii",
+         device_class="energy", state_class="total_increasing", unit="kWh",
+         value_fn=energy_kwh),
+    Desc("sensor", "energy_saved", "/energy/consumption/vs/0", "energy_saved", "Zaoszczędzona energia",
+         device_class="energy", state_class="total_increasing", unit="kWh",
+         value_fn=saved_energy_kwh),
+    # Filtr wody (/filter/waterfilter/vs/0).
+    Desc("sensor", "water_filter_usage", "/filter/waterfilter/vs/0", "water_filter_usage",
+         "Zużycie filtra wody", state_class="measurement", unit="%", icon="mdi:water-percent",
+         value_fn=lambda rep: _int_or_none(rep.get("x.com.samsung.da.filterUsage"))),
+    Desc("sensor", "filter_status", "/filter/waterfilter/vs/0", "filter_status", "Status filtra",
+         icon="mdi:air-filter",
+         value_fn=lambda rep: rep.get("x.com.samsung.da.filterStatus")),
+    Desc("button", "water_filter_reset", "/filter/waterfilter/vs/0", "water_filter_reset",
+         "Reset filtra wody", entity_category="config", icon="mdi:restart", payload="On",
+         write_fn=_filter_reset_write("/filter/waterfilter/vs/0")),
 )
+
+
+def _int_or_none(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
 
 
 def _laundry_common() -> tuple[Desc, ...]:

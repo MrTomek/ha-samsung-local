@@ -46,6 +46,9 @@
       },
       "stop": {
         "name": "Stop"
+      },
+      "water_filter_reset": {
+        "name": "Reset water filter"
       }
     },
     "number": {
@@ -71,6 +74,12 @@
       "energy": {
         "name": "Energy"
       },
+      "energy_saved": {
+        "name": "Energy saved"
+      },
+      "filter_status": {
+        "name": "Filter status"
+      },
       "freezer_temperature": {
         "name": "Freezer temperature"
       },
@@ -88,6 +97,17 @@
       },
       "remaining": {
         "name": "Time remaining"
+      },
+      "water_filter_usage": {
+        "name": "Water filter usage"
+      }
+    },
+    "switch": {
+      "power_cool": {
+        "name": "Power cool"
+      },
+      "power_freeze": {
+        "name": "Power freeze"
       }
     }
   }

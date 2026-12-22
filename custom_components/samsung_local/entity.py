@@ -21,8 +21,15 @@ class SamsungEntity(CoordinatorEntity[SamsungCoordinator]):
         entry = coordinator.config_entry
         device_id = entry.data.get(CONF_DEVICE_ID) or entry.entry_id
         self._attr_unique_id = f"{device_id}_{desc.key}"
-        # Nazwa pochodzi z tłumaczeń (translations/*.json) po tym kluczu.
-        self._attr_translation_key = desc.translation_key
+        if desc.name_field:
+            # Nazwę podaje urządzenie (np. kostkarka: "Cubed ice" / "Ice Bites").
+            rep = (coordinator.data or {}).get(desc.href) or {}
+            raw = rep.get(desc.name_field)
+            mapped = (desc.name_map or {}).get(raw) if raw else None
+            self._attr_name = mapped or desc.name
+        else:
+            # Nazwa pochodzi z tłumaczeń (translations/*.json) po tym kluczu.
+            self._attr_translation_key = desc.translation_key
         self._attr_icon = desc.icon
         if desc.entity_category:
             from homeassistant.const import EntityCategory

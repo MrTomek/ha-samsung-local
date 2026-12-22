@@ -97,3 +97,27 @@ class FakeDeviceClient:
 
     def close(self):
         return None
+
+
+# --- Lodówka z pełnym wyposażeniem (kostkarki, filtr, tryby, energia) -------
+import copy as _copy
+FRIDGE_FULL = _copy.deepcopy(FRIDGE)
+FRIDGE_FULL["resources"] |= {
+    "/refrigeration/vs/0", "/icemaker/one/vs/0", "/icemaker/two/vs/0",
+    "/filter/waterfilter/vs/0", "/energy/consumption/vs/0",
+}
+FRIDGE_FULL["reps"].update({
+    "/refrigeration/vs/0": {"x.com.samsung.da.rapidFridge": "Off",
+                            "x.com.samsung.da.rapidFreezing": "Off"},
+    "/icemaker/one/vs/0": {"x.com.samsung.da.iceMaker.state": "On",
+                           "x.com.samsung.da.iceMaker.name": "CUBED_ICE"},
+    "/icemaker/two/vs/0": {"x.com.samsung.da.iceMaker.state": "Off",
+                           "x.com.samsung.da.iceMaker.name": "ICE_BITES"},
+    "/filter/waterfilter/vs/0": {"x.com.samsung.da.filterUsage": "42",
+                                 "x.com.samsung.da.filterStatus": "normal",
+                                 "x.com.samsung.da.filterResetType": ["replaceable"]},
+    "/energy/consumption/vs/0": {"x.com.samsung.da.instantaneousPower": "48",
+                                 "x.com.samsung.da.cumulativePower": "216620",
+                                 "x.com.samsung.da.cumulativeSavedPower": "1500"},
+})
+FRIDGE_FULL["identity"] = dict(FRIDGE["identity"], device_id="fridge-full-0001")

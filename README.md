@@ -22,6 +22,17 @@ Encje powstają **tylko** dla zasobów, które dane urządzenie faktycznie zgła
 | Temperatura chłodziarki / zamrażalnika | sensor | odczyt |
 | Nastawa chłodziarki / zamrażalnika | number | **sterowanie** |
 | Drzwi chłodziarki / zamrażalnika | binary_sensor | odczyt |
+| Szybkie chłodzenie / mrożenie (Power Cool/Freeze) | switch | **sterowanie** |
+| Kostkarki (np. „Cubed ice", „Ice Bites") | switch | **sterowanie** |
+| Pobór mocy, zużycie energii, zaoszczędzona energia | sensor | odczyt |
+| Zużycie i status filtra wody | sensor | odczyt |
+| Reset filtra wody | button | **sterowanie** |
+
+Nazwy kostkarek bierzemy wprost z urządzenia. Każda z powyższych encji pojawia
+się tylko, jeśli Twój model zgłasza odpowiedni zasób. (Analityka chmury
+„Energy difference" oraz drzwi „CoolSelect+" nie są jeszcze mapowane — pierwsze
+jest liczone w chmurze Samsunga, drugie wymaga dopasowania do zrzutu konkretnego
+modelu.)
 
 **Pralka i suszarka**
 

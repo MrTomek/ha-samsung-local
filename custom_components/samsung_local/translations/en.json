@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Samsung Local",
+        "description": "Enter the appliance's IP address. It must be on the same network as Home Assistant. The default UUID works for most Samsung appliances; change it only if advised.",
+        "data": {
+          "host": "IP address",
+          "client_uuid": "Client UUID (advanced)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The appliance answered discovery but the encrypted (DTLS) session failed. It may not accept this credential, or another client is connected.",
+      "no_local_api": "No local API found at that address. Check the IP, and that the appliance is on Wi-Fi and reachable.",
+      "unsupported_device": "This device was reached, but it is not a refrigerator, washer or dryer this integration supports."
+    },
+    "abort": {
+      "already_configured": "This appliance is already set up."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "child_lock": {
+        "name": "Child lock"
+      },
+      "freezer_door": {
+        "name": "Freezer door"
+      },
+      "fridge_door": {
+        "name": "Fridge door"
+      },
+      "remote_control": {
+        "name": "Remote control"
+      },
+      "running": {
+        "name": "Running"
+      }
+    },
+    "button": {
+      "pause": {
+        "name": "Pause"
+      },
+      "start": {
+        "name": "Start"
+      },
+      "stop": {
+        "name": "Stop"
+      }
+    },
+    "number": {
+      "freezer_setpoint": {
+        "name": "Freezer setpoint"
+      },
+      "fridge_setpoint": {
+        "name": "Fridge setpoint"
+      }
+    },
+    "select": {
+      "dry_level": {
+        "name": "Dry level"
+      },
+      "spin_level": {
+        "name": "Spin"
+      },
+      "water_temperature": {
+        "name": "Wash temperature"
+      }
+    },
+    "sensor": {
+      "energy": {
+        "name": "Energy"
+      },
+      "freezer_temperature": {
+        "name": "Freezer temperature"
+      },
+      "fridge_temperature": {
+        "name": "Fridge temperature"
+      },
+      "machine_state": {
+        "name": "State"
+      },
+      "power": {
+        "name": "Power draw"
+      },
+      "progress": {
+        "name": "Progress"
+      },
+      "remaining": {
+        "name": "Time remaining"
+      }
+    }
+  }
+}

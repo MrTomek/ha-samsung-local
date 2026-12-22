@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Samsung Local",
+        "description": "Podaj adres IP urządzenia. Musi być w tej samej sieci co Home Assistant. Domyślny UUID działa dla większości urządzeń Samsunga; zmieniaj go tylko, jeśli ktoś tak doradzi.",
+        "data": {
+          "host": "Adres IP",
+          "client_uuid": "UUID klienta (zaawansowane)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Urządzenie odpowiedziało na wykrywanie, ale szyfrowana sesja (DTLS) się nie powiodła. Może nie akceptować tego certyfikatu albo łączy się z nim inny klient.",
+      "no_local_api": "Pod tym adresem nie ma lokalnego API. Sprawdź IP oraz czy urządzenie jest w sieci Wi-Fi i osiągalne.",
+      "unsupported_device": "Połączono z urządzeniem, ale to nie jest lodówka, pralka ani suszarka obsługiwana przez tę integrację."
+    },
+    "abort": {
+      "already_configured": "To urządzenie jest już skonfigurowane."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "child_lock": {
+        "name": "Blokada rodzicielska"
+      },
+      "freezer_door": {
+        "name": "Drzwi zamrażalnika"
+      },
+      "fridge_door": {
+        "name": "Drzwi chłodziarki"
+      },
+      "remote_control": {
+        "name": "Sterowanie zdalne"
+      },
+      "running": {
+        "name": "Pracuje"
+      }
+    },
+    "button": {
+      "pause": {
+        "name": "Pauza"
+      },
+      "start": {
+        "name": "Start"
+      },
+      "stop": {
+        "name": "Stop"
+      }
+    },
+    "number": {
+      "freezer_setpoint": {
+        "name": "Nastawa zamrażalnika"
+      },
+      "fridge_setpoint": {
+        "name": "Nastawa chłodziarki"
+      }
+    },
+    "select": {
+      "dry_level": {
+        "name": "Poziom suszenia"
+      },
+      "spin_level": {
+        "name": "Wirowanie"
+      },
+      "water_temperature": {
+        "name": "Temperatura prania"
+      }
+    },
+    "sensor": {
+      "energy": {
+        "name": "Zużycie energii"
+      },
+      "freezer_temperature": {
+        "name": "Temperatura zamrażalnika"
+      },
+      "fridge_temperature": {
+        "name": "Temperatura chłodziarki"
+      },
+      "machine_state": {
+        "name": "Stan"
+      },
+      "power": {
+        "name": "Pobór mocy"
+      },
+      "progress": {
+        "name": "Postęp"
+      },
+      "remaining": {
+        "name": "Pozostały czas"
+      }
+    }
+  }
+}

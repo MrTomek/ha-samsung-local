@@ -1,0 +1,19 @@
+{
+  "domain": "samsung_local",
+  "name": "Samsung Local",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/MrTomek/ha-samsung-local",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/MrTomek/ha-samsung-local/issues",
+  "loggers": [
+    "smartthings_local"
+  ],
+  "requirements": [
+    "smartthings-local>=0.1.27",
+    "cbor2>=5.6"
+  ],
+  "version": "0.1.0"
+}

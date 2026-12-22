@@ -1,5 +1,16 @@
 <p align="center"><img src="assets/logo.png" alt="Samsung Local" width="520"></p>
 
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=MrTomek&repository=ha-samsung-local&category=integration">
+    <img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Dodaj repozytorium do HACS">
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
+  <img src="https://img.shields.io/badge/wersja-0.1.2-informational.svg" alt="Wersja 0.1.2">
+  <img src="https://img.shields.io/badge/licencja-MIT-green.svg" alt="Licencja MIT">
+</p>
+
 # Samsung Local
 
 Lokalne sterowanie urządzeniami Samsung w Home Assistant — **bez chmury
@@ -90,6 +101,10 @@ zignorować komendę. Zatrzymanie (Stop) działa zawsze.
 > sprzęt do automatyzacji.
 
 ## Instalacja (HACS)
+
+**Najszybciej:** kliknij przycisk **„Dodaj repozytorium do HACS"** na górze tego README — otworzy on Twój Home Assistant i doda to repozytorium. Potem tylko **Download** i restart.
+
+Ręcznie:
 
 1. HACS → menu (⋮) → **Custom repositories** → wklej adres tego repo, kategoria
    **Integration**.

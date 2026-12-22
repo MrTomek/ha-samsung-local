@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="Samsung Local" width="520"></p>
+
 # Samsung Local
 
 Lokalne sterowanie urządzeniami Samsung w Home Assistant — **bez chmury
@@ -113,3 +115,10 @@ Wiedza o protokole pochodzi z projektów
 [SmartThings-Local](https://github.com/QuiteYellow/SmartThings-Local) i
 [LocalThings](https://github.com/mbillow/localthings) (oba MIT). Ta wtyczka: MIT.
 Niepowiązana z Samsungiem ani Home Assistant. Używasz na własną odpowiedzialność.
+
+## Wersjonowanie
+
+Wersje numerujemy wg [SemVer](https://semver.org) (`MAJOR.MINOR.PATCH`) w polu
+`version` w `manifest.json`. Każde wydanie ma tag `vX.Y.Z`; po wypchnięciu taga
+workflow „Release" sam publikuje wydanie na GitHubie, a HACS pokazuje je jako
+dostępną aktualizację. Pełna historia zmian jest w wydaniach repozytorium.

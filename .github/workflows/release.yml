@@ -1,0 +1,24 @@
+name: Release
+on:
+  push:
+    tags:
+      - "v*"
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sprawdź zgodność taga z wersją w manifest.json
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          MAN=$(python3 -c "import json;print(json.load(open('custom_components/samsung_local/manifest.json'))['version'])")
+          echo "tag=$TAG manifest=$MAN"
+          if [ "$TAG" != "$MAN" ]; then
+            echo "::error::Tag $TAG != wersja w manifest.json ($MAN)"; exit 1
+          fi
+      - name: Utwórz wydanie GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true

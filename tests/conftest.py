@@ -84,6 +84,11 @@ class FakeDeviceClient:
         reps = type(self).dataset["reps"]
         return {h: dict(reps[h]) for h in hrefs if h in reps}
 
+    def discover_resources(self, candidates):
+        ds = type(self).dataset
+        reps = ds["reps"]
+        return set(ds["resources"]) | {h for h in candidates if h in reps}
+
     def subscribe(self, hrefs):
         return None
 

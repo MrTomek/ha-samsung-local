@@ -15,10 +15,12 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .const import (
+    INFORMATION_HREF,
     OPERATIONAL_HREF,
     PROFILE_DRYER,
     PROFILE_FRIDGE,
     PROFILE_WASHER,
+    REMOTECTRL_HREF,
     VENDOR_TEMPERATURES_HREF,
 )
 
@@ -316,3 +318,23 @@ def resolve_laundry_kind(washer_rep: dict | None) -> str:
 
 def descriptors_for(profile: str) -> tuple[Desc, ...]:
     return TABLES.get(profile, ())
+
+
+def candidate_hrefs() -> list[str]:
+    """Wszystkie zasoby, których dotyka którykolwiek profil.
+
+    Używane do wykrywania przez bezpośrednie sondowanie: niektóre urządzenia
+    (np. Family Hub) nie wymieniają wszystkiego w /oic/res albo zwracają je w
+    formacie, którego nie da się jednoznacznie sparsować. Pytamy więc wprost —
+    co odpowie sukcesem, to istnieje.
+    """
+    hrefs = {
+        OPERATIONAL_HREF,
+        REMOTECTRL_HREF,
+        VENDOR_TEMPERATURES_HREF,
+        INFORMATION_HREF,
+    }
+    for table in TABLES.values():
+        for desc in table:
+            hrefs.add(desc.href)
+    return sorted(hrefs)

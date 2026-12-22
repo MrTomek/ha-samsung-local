@@ -62,8 +62,13 @@ class SamsungCoordinator(DataUpdateCoordinator[dict[str, dict]]):
 
     async def async_discover(self) -> None:
         """Ustal raz obecne zasoby i listę do odpytywania."""
-        resources = await self.hass.async_add_executor_job(self.client.list_resources)
+        resources = await self.hass.async_add_executor_job(
+            self.client.discover_resources, profiles.candidate_hrefs()
+        )
         self.available_resources = resources
+        _LOGGER.debug(
+            "%s: profil=%s, wykryte zasoby=%s", self.host, self.profile, sorted(resources)
+        )
         wanted = {d.href for d in self._table if d.href in resources}
         # Stan sterowania zdalnego potrzebny do bramkowania zapisów.
         if REMOTECTRL_HREF in resources:

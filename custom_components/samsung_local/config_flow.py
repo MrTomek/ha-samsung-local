@@ -10,6 +10,7 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_HOST
 
+from . import profiles
 from .client import (
     DeviceClient,
     TransportError,
@@ -143,7 +144,9 @@ class SamsungLocalConfigFlow(ConfigFlow, domain=DOMAIN):
         client = DeviceClient(host, port, cert_pem, key_pem)
         try:
             await self.hass.async_add_executor_job(client.connect)
-            resources = await self.hass.async_add_executor_job(client.list_resources)
+            resources = await self.hass.async_add_executor_job(
+                client.discover_resources, profiles.candidate_hrefs()
+            )
         except TransportError as err:
             raise CannotConnect(str(err)) from err
         finally:

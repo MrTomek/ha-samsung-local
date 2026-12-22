@@ -187,6 +187,20 @@ class DeviceClient:
             return set()
         return _hrefs_in_links(value)
 
+    def discover_resources(self, candidates: list[str]) -> set[str]:
+        """Zbiór zasobów urządzenia: z /oic/res plus bezpośrednio sprawdzone.
+
+        /oic/res bywa niepełne lub w formacie nie do sparsowania (Family Hub),
+        więc dodatkowo pytamy wprost o znane zasoby — co odpowie sukcesem, to
+        istnieje. Dzięki temu wykrywanie nie zależy od kształtu /oic/res.
+        """
+        found = self.list_resources()
+        try:
+            probed = self.read(candidates)
+        except TransportError:
+            probed = {}
+        return found | set(probed)
+
     def subscribe(self, hrefs: list[str]) -> None:
         with self._lock:
             session = self._ensure_session()

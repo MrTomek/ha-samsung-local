@@ -67,3 +67,11 @@ async def test_duplicate_aborts(hass):
     result = await _run(hass, FRIDGE)
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "already_configured"
+
+
+async def test_detects_fridge_when_oicres_empty(hass):
+    """Family Hub: /oic/res pusty/nieparsowalny, ale sondowanie znajduje zasoby."""
+    data = {"resources": set(), "reps": FRIDGE["reps"], "identity": FRIDGE["identity"]}
+    result = await _run(hass, data)
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_PROFILE] == "fridge"
